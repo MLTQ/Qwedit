@@ -1,0 +1,33 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release (sm_75+ Turing/Modern)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "75",
+        "QWEDIT_BUILD_TESTS": "ON",
+        "QWEDIT_BUILD_APPS": "ON"
+      }
+    },
+    {
+      "name": "multi",
+      "displayName": "Multi-Arch (sm_75 + sm_86 + sm_89) Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-multi",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CUDA_ARCHITECTURES": "75;86;89",
+        "QWEDIT_BUILD_TESTS": "ON",
+        "QWEDIT_BUILD_APPS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "multi", "configurePreset": "multi" }
+  ]
+}

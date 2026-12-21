@@ -1,0 +1,83 @@
+name: qwedit
+label: Qwedit
+version: 0.1.0
+description: >
+  Local zero-Python C++/CUDA image generation (<= 6 GiB VRAM) via MOSS-Image-SFT
+  4-step. Fast text-to-image, strong bilingual EN/ZH typography, native JSON
+  bounding-box spatial layouts, selectable CUDA GPU device, and instant 0 B VRAM
+  unload with automatic idle release.
+author: Qwedit Contributors
+license: Apache-2.0
+tags:
+  - image-generation
+  - local-inference
+  - moss-image
+  - cuda
+  - media
+provides_tools:
+  - qwedit_generate
+  - qwedit_status
+  - qwedit_unload
+requires_env: []
+optional_env:
+  - name: QWEDIT_URL
+    description: "Base URL of the qwedit-serve daemon (default http://127.0.0.1:8006)."
+    prompt: Qwedit server URL
+    password: false
+  - name: QWEDIT_REPO
+    description: "Path to your local Qwedit checkout (default: current directory or ~/Qwedit)."
+    prompt: Qwedit repo path
+    password: false
+  - name: QWEDIT_MODEL_DIR
+    description: "Packed Qwedit model directory (default: <repo>/models/moss-sft-4step-q4)."
+    prompt: Qwedit packed model directory
+    password: false
+  - name: QWEDIT_AUTOSTART
+    description: "Autostart qwedit-serve automatically when no daemon is running (default true)."
+    prompt: Autostart Qwedit server? (true/false)
+    password: false
+  - name: QWEDIT_DEVICE
+    description: "CUDA PCI-bus GPU index for autostarted qwedit-serve (default 0)."
+    prompt: Qwedit CUDA device index
+    password: false
+config_schema:
+  url:
+    type: str
+    default: "http://127.0.0.1:8006"
+    description: Base URL of the qwedit-serve HTTP daemon.
+  repo:
+    type: str
+    default: "~/Qwedit"
+    description: Qwedit checkout containing build/apps/serve/qwedit-serve and models/.
+  model_dir:
+    type: str
+    default: "~/Qwedit/models/moss-sft-4step-q4"
+    description: Packed Qwedit model directory containing manifest.json and .qpack files.
+  output_dir:
+    type: str
+    default: "~/.hermes/image_cache"
+    description: Default directory where generated PNGs are saved.
+  autostart:
+    type: bool
+    default: true
+    description: Start qwedit-serve automatically on first generation if not already running.
+  device:
+    type: int
+    default: 0
+    description: CUDA PCI-bus device index for the target GPU (run `qwedit devices` to list).
+  max_vram_mib:
+    type: int
+    default: 5888
+    description: Hard VRAM ceiling in MiB enforced by Qwedit on the target GPU.
+  idle_unload_seconds:
+    type: int
+    default: 300
+    description: Seconds of idle time before autostarted qwedit-serve drops VRAM to 0 B.
+  startup_timeout:
+    type: float
+    default: 30.0
+    description: Seconds to wait for an autostarted qwedit-serve to listen on /health.
+  request_timeout:
+    type: float
+    default: 180.0
+    description: Seconds to wait for a generation request to finish.

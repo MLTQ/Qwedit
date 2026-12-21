@@ -1,0 +1,55 @@
+{
+  "lechaton": {
+    "id": "lechaton",
+    "name": "LeChatonFat \u00b7 NemoChonk-95B",
+    "short_name": "LeChaton :8007",
+    "url": "http://127.0.0.1:8007/v1/xenobrane/decode_peak",
+    "health_url": "http://127.0.0.1:8007/health",
+    "dst_layer": "B19/40",
+    "inject_block": 8,
+    "patch_scale": 1.0,
+    "patch_blend": 1.0,
+    "style": "identity",
+    "cv": {
+      "lambda": 1.0,
+      "cv_cos_full": 0.8638125651223122,
+      "cv_cos_centered": 0.31538557722139615,
+      "cv_top1_of_200": 0.129,
+      "cv_top5_of_200": 0.37
+    },
+    "variance_gain": 3.0
+  },
+  "qwunner": {
+    "id": "qwunner",
+    "name": "Qwunner \u00b7 Qwen4-35B-A3B",
+    "short_name": "Qwunner :8004",
+    "url": "http://127.0.0.1:8004/v1/xenobrane/decode_peak",
+    "health_url": "http://127.0.0.1:8004/health",
+    "dst_layer": "L8/40",
+    "inject_block": 1,
+    "patch_scale": 1.0,
+    "patch_blend": 1.0,
+    "style": "identity",
+    "cv": {
+      "lambda": 1.0,
+      "cv_cos_full": 0.894816369262091,
+      "cv_cos_centered": 0.32334770977661353,
+      "cv_top1_of_200": 0.148,
+      "cv_top5_of_200": 0.40800000000000003
+    },
+    "variance_gain": 3.0
+  },
+  "mask": {
+    "id": "mask",
+    "name": "Mask \u00b7 Muse-Glimmer-1.5",
+    "short_name": "Mask :8008",
+    "url": "http://127.0.0.1:8008/v1/xenobrane/decode_peak",
+    "health_url": "http://127.0.0.1:8008/health",
+    "dst_layer": "L18/56 (64-D Xenobrane Bridge)",
+    "inject_block": 10,
+    "patch_scale": 1.0,
+    "patch_blend": 1.0,
+    "style": "identity",
+    "rank_mode": "platos_key_64d_compose"
+  }
+}

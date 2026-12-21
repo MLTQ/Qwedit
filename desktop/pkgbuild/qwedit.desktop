@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Qwedit
+Name[da]=Qwedit
+Comment=Local GPU image generation studio for MOSS-Image and Qwen-Image
+Comment[da]=Lokalt GPU-billedstudie til MOSS-Image og Qwen-Image
+Exec=qwedit %f
+Icon=qwedit
+Terminal=false
+Categories=Graphics;Utility;
+StartupWMClass=qwedit
